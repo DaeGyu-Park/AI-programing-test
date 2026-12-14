@@ -15,8 +15,18 @@
 ## How — 어떻게 쓰나
 
 ```bash
-python3 main.py
+python main.py
 ```
+
+과목 하나만 분석하려면 과목명을 인자로 전달합니다. 공백이 있는 표기는 따옴표로 묶으세요.
+
+```bash
+python main.py 영어
+python main.py "English"
+python main.py "영 어"
+```
+
+과목명을 생략하면 기존 전체 과목 분석을 실행합니다.
 
 (고른 도메인을 바꾸려면 `config.py` 의 `사용할_도메인` 을 고치세요.)
 
