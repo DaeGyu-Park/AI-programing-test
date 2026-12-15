@@ -89,6 +89,26 @@ def 묶기(남김):
     return 합계, 건수, 최대
 
 
+def summary_csv_저장하기(남김, 경로="summary.csv"):
+    """정제된 공부시간의 과목별 통계를 summary.csv에 저장한다."""
+    합계, 건수, 최대 = 묶기(남김)
+    try:
+        with open(경로, "w", encoding="utf-8", newline="") as 파일:
+            writer = csv.writer(파일)
+            writer.writerow(["과목", "합계", "건수", "최댓값", "평균"])
+            for 과목 in sorted(합계, key=lambda 항목: -합계[항목]):
+                평균 = 합계[과목] / 건수[과목]
+                writer.writerow([
+                    과목, 합계[과목], 건수[과목], 최대[과목], "%.1f" % 평균,
+                ])
+    except (OSError, UnicodeError) as 오류:
+        print("summary.csv 파일 저장에 실패했습니다: %s" % 오류)
+        return False
+
+    print("분석 결과를 %s 파일에 저장했습니다." % 경로)
+    return True
+
+
 def 표_찍기(제목, 집계, 단위):
     """집계 결과를 기존 표 형식으로 화면에 찍는다."""
     print()
@@ -143,6 +163,8 @@ def main():
         " · ".join("%s %d" % (k, v) for k, v in 버림.items())))
 
     분석하고_출력하기(남김, 설정, 인자.과목명)
+    if 설정["이름"] == "공부시간":
+        summary_csv_저장하기(남김)
 
 
 if __name__ == "__main__":
